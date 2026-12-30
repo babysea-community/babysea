@@ -1,7 +1,7 @@
 {
   "name": "babysea",
   "version": "2.2.0",
-  "description": "Execution control plane SDK for generative media.",
+  "description": "Production TypeScript SDK for BabySea, the execution control plane for generative media.",
   "keywords": [
     "babysea",
     "open-source",
