@@ -88,11 +88,6 @@
     "check": "pnpm run lint && pnpm run typecheck && pnpm run typecheck:examples && pnpm run format",
     "prepublishOnly": "npm run check && npm run build"
   },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild"
-    ]
-  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.0.1",
