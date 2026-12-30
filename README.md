@@ -22,6 +22,12 @@ Production TypeScript SDK for BabySea, the execution control plane for generativ
 <strong>Project details</strong>
 
 [![License](https://custom-icon-badges.demolab.com/badge/license-apache_2.0-059669?style=for-the-badge&logo=apache&logoColor=white)](LICENSE)
+[![npm](https://img.shields.io/npm/v/babysea?style=for-the-badge&color=CB3837&logo=npm&logoColor=white)](https://www.npmjs.com/package/babysea)
+[![Node.js](https://img.shields.io/badge/Node.js-24%2B-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![Zero Dependencies](https://custom-icon-badges.demolab.com/badge/dependencies-zero-3450D1?style=for-the-badge&logo=pulse&logoColor=white)](#configuration)
+[![Edge](https://custom-icon-badges.demolab.com/badge/edge-000000?style=for-the-badge&logo=cloud&logoColor=white)](#configuration)
+[![Browser](https://custom-icon-badges.demolab.com/badge/browser-3399CC?style=for-the-badge&logo=browser&logoColor=white)](#configuration)
+[![TypeScript](https://img.shields.io/badge/typescript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 
 <br/>
 
@@ -32,17 +38,6 @@ Production TypeScript SDK for BabySea, the execution control plane for generativ
 [![Package](https://img.shields.io/github/actions/workflow/status/babysea-community/babysea/package-check.yml?style=for-the-badge&label=package&logo=npm&logoColor=white)](https://github.com/babysea-community/babysea/actions/workflows/package-check.yml)
 
 <br/>
-
-<strong>Runtime</strong>
-
-[![npm](https://img.shields.io/npm/v/babysea?style=for-the-badge&color=CB3837&logo=npm&logoColor=white)](https://www.npmjs.com/package/babysea)
-[![Node.js](https://img.shields.io/badge/Node.js-24%2B-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org)
-[![Zero Dependencies](https://custom-icon-badges.demolab.com/badge/dependencies-zero-3450D1?style=for-the-badge&logo=pulse&logoColor=white)](#configuration)
-[![Edge](https://custom-icon-badges.demolab.com/badge/edge-000000?style=for-the-badge&logo=cloud&logoColor=white)](#configuration)
-[![Browser](https://custom-icon-badges.demolab.com/badge/browser-3399CC?style=for-the-badge&logo=browser&logoColor=white)](#configuration)
-[![TypeScript](https://img.shields.io/badge/typescript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-
-<br />
 
 <img src="public/card.png" alt="BabySea SDK card" />
 
