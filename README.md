@@ -13,18 +13,14 @@ Production TypeScript SDK for BabySea, the execution control plane for generativ
 <strong>Quick links</strong>
 
 [![BabySea Website](https://custom-icon-badges.demolab.com/badge/visit-website-0D9488?style=for-the-badge&logo=babysea&logoColor=white)](https://babysea.ai)
-[![BabySea Templates](https://custom-icon-badges.demolab.com/badge/find-templates-E11D48?style=for-the-badge&logo=babysea&logoColor=white)](https://babysea.ai/templates)
-[![BabySea Playground](https://custom-icon-badges.demolab.com/badge/try-playground-2563EB?style=for-the-badge&logo=babysea&logoColor=white)](https://us.babysea.ai/playground)
-[![BabySea API References](https://custom-icon-badges.demolab.com/badge/api-references-7C3AED?style=for-the-badge&logo=babysea&logoColor=white)](https://babysea.ai/api-references)
-[![BabySea FAQs](https://custom-icon-badges.demolab.com/badge/see-faqs-DB2777?style=for-the-badge&logo=babysea&logoColor=white)](https://us.babysea.ai/playground)
 [![BabySea Docs](https://custom-icon-badges.demolab.com/badge/learn-docs-EA580C?style=for-the-badge&logo=babysea&logoColor=white)](https://babysea.ai/docs)
+[![BabySea API](https://custom-icon-badges.demolab.com/badge/explore-api-7C3AED?style=for-the-badge&logo=babysea&logoColor=white)](https://babysea.ai/api-references)
+[![BabySea Playground](https://custom-icon-badges.demolab.com/badge/try-playground-2563EB?style=for-the-badge&logo=babysea&logoColor=white)](https://us.babysea.ai/playground)
 
 <br/>
 
 <strong>Project details</strong>
 
-[![BabySea OSS SDK](https://custom-icon-badges.demolab.com/badge/oss-sdk-7C3AED?style=for-the-badge&logo=babysea&logoColor=white)](#babysea-oss-taxonomy)
-[![BabySea OSS Status Production](https://custom-icon-badges.demolab.com/badge/status-production-C026D3?style=for-the-badge&logo=babysea&logoColor=white)](#status)
 [![License](https://custom-icon-badges.demolab.com/badge/license-apache_2.0-059669?style=for-the-badge&logo=apache&logoColor=white)](LICENSE)
 
 <br/>
@@ -58,29 +54,11 @@ Production TypeScript SDK for BabySea, the execution control plane for generativ
 
 BabySea open source projects are organized into three categories:
 
-[![BabySea OSS SDK](https://custom-icon-badges.demolab.com/badge/oss-sdk-7C3AED?style=for-the-badge&logo=babysea&logoColor=white)](#babysea-oss-taxonomy)
-[![BabySea OSS Primitive](https://custom-icon-badges.demolab.com/badge/oss-primitive-EA580c?style=for-the-badge&logo=babysea&logoColor=white)](#babysea-oss-taxonomy)
-[![BabySea OSS Starter](https://custom-icon-badges.demolab.com/badge/oss-starter-2563EB?style=for-the-badge&logo=babysea&logoColor=white)](#babysea-oss-taxonomy)
-
 | Category      | Description                                                                                                                                       |
 | :------------ | :------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **SDK**       | Typed developer entry points for creating, tracking, and managing BabySea workloads from application code.                                        |
 | **Primitive** | Reusable infrastructure boundaries extracted from BabySea's execution control plane. Each primitive focuses on one system concern.                |
 | **Starter**   | Deployable reference applications that combine product UI, auth, storage, and BabySea execution patterns. Some starters may also include billing. |
-
-## Status
-
-BabySea OSS projects are published into three status levels:
-
-[![BabySea OSS Status Working](https://custom-icon-badges.demolab.com/badge/status-working-DB2777?style=for-the-badge&logo=babysea&logoColor=white)](#status)
-[![BabySea OSS Status Production](https://custom-icon-badges.demolab.com/badge/status-production-C026D3?style=for-the-badge&logo=babysea&logoColor=white)](#status)
-[![BabySea OSS Status Alpha](https://custom-icon-badges.demolab.com/badge/status-alpha-D97706?style=for-the-badge&logo=babysea&logoColor=white)](#status)
-
-| Status         | Description                                                                                                                                                                          |
-| :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Working**    | Fully implemented and deployable. All documented capabilities function as described. Suitable for personal and small-team use. No breaking-change guarantees between versions.       |
-| **Production** | Working plus a hardened public runtime contract. Validated against a stated infrastructure stack with deterministic behavior, explicit failure modes, and a documented upgrade path. |
-| **Alpha**      | Early-stage implementation. Core structure exists but some capabilities may be incomplete, undocumented, or subject to breaking changes. Not recommended for production deployments. |
 
 See [`CHANGELOG.md`](CHANGELOG.md) to track releases and public contract changes.
 
@@ -122,7 +100,8 @@ See [`CHANGELOG.md`](CHANGELOG.md) to track releases and public contract changes
 11. [Community](#11-community)
     - [Resources](#resources)
     - [Contributing](#contributing)
-12. [License](#12-license)
+12. [Changelog](#12-changelog)
+13. [License](#13-license)
 
 ---
 
@@ -991,6 +970,10 @@ _Using `babysea-sdk`? Open a PR to add yourself._
 
 PRs, issues, and design discussion are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), and [`SECURITY.md`](SECURITY.md).
 
-## 12. License
+## 12. Changelog
+
+See [`CHANGELOG.md`](CHANGELOG.md) to track releases and public contract changes.
+
+## 13. License
 
 [Apache License 2.0](LICENSE).
