@@ -12,7 +12,7 @@ export interface BabySeaOptions {
    *
    * - `'us'` ➜ US regional endpoint
    * - `'eu'` ➜ EU regional endpoint
-   * - `'jp'` ➜ APAC regional endpoint
+   * - `'jp'` ➜ JP regional endpoint
    *
    * Defaults to `'us'` when both `region` and `baseUrl` are omitted.
    * Ignored when `baseUrl` is provided.
@@ -402,8 +402,8 @@ export type InferenceProvider =
  * Resolution is server-side: rankings are recomputed continuously
  * from observed execution telemetry and served from a low-latency
  * cache so request-time selection adds no measurable overhead. The
- * router is fail-open — a cache miss falls back to a static provider
- * order rather than blocking the request — and the actually-selected
+ * router is fail-open - a cache miss falls back to a static provider
+ * order rather than blocking the request - and the actually-selected
  * provider is reported back as `generation_provider_used`.
  *
  * `'fastest'` is the default for every multi-provider model. Pass
@@ -422,13 +422,21 @@ export type GenerationProviderOrderFastest = 'fastest';
  */
 export type GenerationProviderOrder =
   | GenerationProviderOrderFastest
-  // Single-provider stack
+  // Single-provider stacks
+  | 'alibabacloud'
+  | 'bfl'
+  | 'byteplus'
+  | 'fal'
   | 'replicate'
   // 2-provider stacks
+  | 'alibabacloud, fal'
+  | 'alibabacloud, replicate'
+  | 'bfl, fal'
   | 'bfl, replicate'
+  | 'byteplus, replicate'
   | 'openai, replicate'
-  | 'runway, replicate'
   | 'replicate, fal'
+  | 'runway, replicate'
   // 3-provider stacks
   | 'alibabacloud, replicate, fal'
   | 'bfl, replicate, cloudflare'

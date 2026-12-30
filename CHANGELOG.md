@@ -4,6 +4,12 @@ All notable changes will be documented here. The format follows [Keep a Changelo
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-30
+
+### Added
+
+- Added all single-provider and two-provider `GenerationProviderOrder` stacks now accepted by the API, covering new model and provider routing combinations.
+
 ## [2.1.0] - 2026-11-27
 
 ### Added

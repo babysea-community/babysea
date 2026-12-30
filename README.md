@@ -15,9 +15,9 @@ Production TypeScript SDK for BabySea, the execution control plane for generativ
 [![BabySea Website](https://custom-icon-badges.demolab.com/badge/visit-website-0D9488?style=for-the-badge&logo=babysea&logoColor=white)](https://babysea.ai)
 [![BabySea Templates](https://custom-icon-badges.demolab.com/badge/find-templates-E11D48?style=for-the-badge&logo=babysea&logoColor=white)](https://babysea.ai/templates)
 [![BabySea Playground](https://custom-icon-badges.demolab.com/badge/try-playground-2563EB?style=for-the-badge&logo=babysea&logoColor=white)](https://us.babysea.ai/playground)
-[![BabySea Model Schema](https://custom-icon-badges.demolab.com/badge/explore-model_schema-7C3AED?style=for-the-badge&logo=babysea&logoColor=white)](https://babysea.ai/model-schema)
+[![BabySea API References](https://custom-icon-badges.demolab.com/badge/api-references-7C3AED?style=for-the-badge&logo=babysea&logoColor=white)](https://babysea.ai/api-references)
 [![BabySea FAQs](https://custom-icon-badges.demolab.com/badge/see-faqs-DB2777?style=for-the-badge&logo=babysea&logoColor=white)](https://us.babysea.ai/playground)
-[![BabySea Docs](https://custom-icon-badges.demolab.com/badge/learn-docs-EA580C?style=for-the-badge&logo=babysea&logoColor=white)](https://docs.babysea.ai)
+[![BabySea Docs](https://custom-icon-badges.demolab.com/badge/learn-docs-EA580C?style=for-the-badge&logo=babysea&logoColor=white)](https://babysea.ai/docs)
 
 <br/>
 
@@ -88,9 +88,7 @@ See [`CHANGELOG.md`](CHANGELOG.md) to track releases and public contract changes
 
 1. [Overview](#1-overview)
    - [What this is](#what-this-is)
-   - [Short version](#short-version)
-   - [Production lineage](#production-lineage)
-   - [Grounding rule](#grounding-rule)
+   - [Scope](#scope)
    - [Adoption path](#adoption-path)
 2. [Runtime contract](#2-runtime-contract)
 3. [Terminology](#3-terminology)
@@ -132,27 +130,23 @@ See [`CHANGELOG.md`](CHANGELOG.md) to track releases and public contract changes
 
 ### What this is
 
-`babysea` is the TypeScript SDK for BabySea's execution control plane. It gives applications one typed entry point for generative media execution: preview cost, create image and video generations, poll or wait for completion, verify webhooks, inspect account usage, read platform health, and handle structured errors.
+`babysea` is the TypeScript SDK for BabySea's execution control plane. Preview cost, create image and video generations, poll or wait for completion, verify webhooks, inspect account usage, read platform health, and handle structured errors - through one typed client.
 
-### Short version
+BabySea standardizes how image and video workloads run across inference providers. Provider selection, failover, billing, and observability are platform concerns; provider selection adapts over time based on real execution outcomes.
 
-`babysea` is the typed TypeScript SDK into BabySea's generative-media execution control plane: create, estimate, wait, cancel, verify webhooks, inspect usage, and handle structured errors without wiring directly to provider APIs.
+100+ image and video models. 15 AI labs. 8 inference providers. 3 regional endpoints. One contract.
 
-BabySea standardizes how image and video workloads run across inference providers. Provider selection, failover, billing, and observability are managed by the platform; provider selection adapts over time based on real execution outcomes.
+### Scope
 
-80+ image and video models. 12+ AI labs. 8+ inference providers. 3 regional endpoints. One contract.
-
-### Production lineage
-
-`babysea` is the production SDK used to access BabySea's execution control plane. The public package exposes the stable client boundary: typed request helpers, retry behavior, idempotency headers, webhook verification, response envelopes, structured errors, runtime metadata headers, and examples for common runtimes.
-
-### Grounding rule
-
-Public SDK behavior is limited to this package: a zero-dependency TypeScript client that talks to BabySea API endpoints, verifies BabySea webhook signatures, retries eligible failures, surfaces typed responses/errors, and exports TypeScript types. Provider routing, credit settlement, failover, storage, and billing execution live in the BabySea service layer behind the SDK.
+The public package exposes: typed request helpers, retry with backoff, idempotency headers, webhook verification, response envelopes, structured errors, runtime metadata headers, and examples for common runtimes. Provider routing, credit settlement, failover, storage, and billing live in the BabySea service layer behind the SDK.
 
 ### Adoption path
 
-Install `babysea`, create a BabySea API key, keep write-capable keys server-side, call `estimate()` before `generate()` for product UX, use `generate()` plus webhooks for production throughput, and use scoped read-only keys only for browser/status flows.
+1. Install `babysea`
+2. Create a BabySea API key, keep write-capable keys server-side
+3. Call `estimate()` before `generate()` for product UX
+4. Use `generate()` plus webhooks for production throughput
+5. Use scoped read-only keys for browser/status flows
 
 ## 2. Runtime contract
 
@@ -189,7 +183,7 @@ The SDK supports Node.js 22+, Edge runtimes, browsers, Bun, Deno-compatible fetc
 - Not a browser-first write-key pattern. Production generation writes should normally run from your backend.
 - Not a replacement for webhook idempotency in your app. Store `webhook_delivery_id` when side effects must be deduplicated.
 
-The SDK is intentionally small: it normalizes client calls, verifies webhook signatures, retries safe failures, and surfaces structured API responses.
+The SDK normalizes client calls, verifies webhook signatures, retries safe failures, and surfaces structured API responses.
 
 ## 5. Architecture
 
@@ -235,7 +229,7 @@ pnpm add babysea
 yarn add babysea
 ```
 
-New accounts receive **$1 in free credits** on signup, enough for ~100-330 test generations depending on the model. No credit card required.
+New accounts receive $1 in free credits on signup. See [babysea.ai/pricing](https://babysea.ai/pricing) for plan details.
 
 ### Create a client
 
@@ -341,9 +335,7 @@ export async function POST(req: Request) {
 
 ### Why it exists
 
-Building generative media products is not just about calling models.
-
-In production, teams have to deal with:
+In production, teams deal with:
 
 - different provider APIs
 - different model schemas
@@ -354,11 +346,11 @@ In production, teams have to deal with:
 - cost estimation before execution
 - providers that drift in latency, cost, and quality from week to week
 
-As more providers and models emerge, these differences compound. BabySea turns inconsistent provider behavior into a predictable execution system with one public contract at the request boundary.
+These differences compound as providers and models grow. BabySea normalizes them into one contract at the request boundary.
 
-The SDK gives you:
+The SDK provides:
 
-- unified schema across 80+ models from 12+ AI labs and 8+ inference providers
+- unified schema across 100+ models from 15 AI labs and 8 inference providers
 - async execution with full generation lifecycle control
 - automatic retries, timeouts, and cross-provider failover
 - webhook verification for event-driven completion
@@ -368,11 +360,11 @@ The SDK gives you:
 - scoped API keys for least-privilege backend, monitoring, and read-only access
 - zero dependencies, using only `fetch` and `crypto.subtle`
 
-The platform behind the SDK adapts provider selection over time based on real execution outcomes: latency, cost, and success rate. You can also pin the order explicitly with `generation_provider_order`.
+Provider selection adapts over time based on real execution outcomes: latency, cost, and success rate. Pin the order explicitly with `generation_provider_order` when needed.
 
 ### Why not call providers directly
 
-Direct provider integration works for prototypes, but production generative-media systems need an execution layer around the model call.
+Direct provider integration works for prototypes. Production generative-media systems need an execution layer around the model call.
 
 | Direct provider integration                                      | BabySea execution control plane                                                             |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -389,11 +381,11 @@ Use direct provider APIs when you want a single-provider experiment. Use BabySea
 
 The full model catalog, per-model pricing, and per-model input schemas are published on babysea.ai. They are the source of truth for what each model accepts and how much each generation costs.
 
-| Page                                                         | What you get                                                                                                                                     |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [babysea.ai/model-pricing](https://babysea.ai/model-pricing) | Credits per generation for every image model, per-second/per-resolution/audio pricing for video models, with the BabySea credit-to-USD rate.     |
-| [babysea.ai/model-schema](https://babysea.ai/model-schema)   | Full input schema per model: prompt, ratios, output formats, durations, resolutions, audio, supported provider stack, and runnable code samples. |
-| [babysea.ai/pricing-plan](https://babysea.ai/pricing-plan)   | Subscription plans, included credits, rate limits, and SLAs.                                                                                     |
+| Page                                                           | What you get                                                                                                                                     |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [babysea.ai/model-pricing](https://babysea.ai/model-pricing)   | Credits per generation for every image model, per-second/per-resolution/audio pricing for video models, with the BabySea credit-to-USD rate.     |
+| [babysea.ai/api-references](https://babysea.ai/api-references) | Full input schema per model: prompt, ratios, output formats, durations, resolutions, audio, supported provider stack, and runnable code samples. |
+| [babysea.ai/pricing](https://babysea.ai/pricing)               | Subscription plans, included credits, rate limits, and SLAs.                                                                                     |
 
 The same data is also available programmatically:
 
@@ -410,7 +402,7 @@ And you can preview cost for a specific request before executing it with `client
 
 ### Production reliability
 
-The SDK is intentionally small, but it is built for production execution paths:
+Built for production execution paths:
 
 | Concern                  | SDK behavior                                                                                                                                           |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -445,7 +437,7 @@ For incident-oriented recipes covering `429`s, insufficient credits, provider fa
 | No runtime dependencies | No provider SDKs, queue clients, storage clients, or framework adapters are bundled.                                                |
 | Minimal SDK telemetry   | SDK headers contain package/runtime metadata only; prompts, request bodies, and PII are not added to telemetry headers.             |
 
-Browser runtime support is available, but production generation writes should normally run from your backend with a server-side API key. If you call BabySea from browser code, issue the narrowest possible scoped key for that use case.
+Browser runtime is supported. Production generation writes should run from your backend with a server-side API key. Issue the narrowest scoped key for any browser-side use case.
 
 See [SECURITY.md](SECURITY.md) for vulnerability reporting and SDK security boundaries.
 
@@ -522,7 +514,7 @@ const client = new BabySea({
    * Region endpoint.
    * - 'us' ➜ https://api.us.babysea.ai  (default)
    * - 'eu' ➜ https://api.eu.babysea.ai
-   * - 'jp' ➜ https://api.jp.babysea.ai (APAC)
+   * - 'jp' ➜ https://api.jp.babysea.ai
    */
   region: 'us',
 
@@ -965,7 +957,7 @@ interface PaginatedResponse<T> extends ApiResponse<T> {
 
 ## 9. Status
 
-`babysea` is the production TypeScript SDK for BabySea and is published to npm. It targets Node.js 22+, Edge runtimes, and browsers. Release metadata is sourced from package metadata during build; this README does not rely on generated local badge SVGs.
+Published to npm. Targets Node.js 22+, Edge runtimes, and browsers.
 
 Current SDK surface:
 
@@ -983,9 +975,9 @@ Current SDK surface:
 - [x] Scoped API key documentation
 - [x] Runtime examples for Node.js, Next.js, Edge, Cloudflare Workers, and browser read-only flows
 
-## 10. Security and Compliance
+## 10. Security and compliance
 
-The project publishes its trust signals through public GitHub, GitLab, or other CI provider checks so contributors can inspect the actual CI configuration, jobs, and reports.
+Trust signals are published through public GitHub, GitLab, and CI provider checks. Contributors can inspect CI configuration, jobs, and reports directly.
 
 ## 11. Community
 
@@ -997,8 +989,8 @@ _Using `babysea-sdk`? Open a PR to add yourself._
 
 ### Contributing
 
-We welcome PRs, issues, and design discussion. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), and [`SECURITY.md`](SECURITY.md).
+PRs, issues, and design discussion are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), and [`SECURITY.md`](SECURITY.md).
 
 ## 12. License
 
-[Apache License 2.0](LICENSE). Use it, fork it, ship it.
+[Apache License 2.0](LICENSE).

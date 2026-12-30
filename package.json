@@ -1,6 +1,6 @@
 {
   "name": "babysea",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Execution control plane SDK for generative media.",
   "keywords": [
     "babysea",
@@ -14,7 +14,7 @@
     "generative-ai",
     "generative-media"
   ],
-  "homepage": "https://docs.babysea.ai",
+  "homepage": "https://babysea.ai/docs",
   "bugs": {
     "url": "https://github.com/babysea-community/babysea/issues"
   },
@@ -67,7 +67,7 @@
   ],
   "sideEffects": false,
   "engines": {
-    "node": ">=24.14.0 <25"
+    "node": ">=24"
   },
   "publishConfig": {
     "access": "public"
